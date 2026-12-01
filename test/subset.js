@@ -25,6 +25,7 @@ describe('font subsetting', function() {
       subset.encodeStream().pipe(concat(function(buf) {
         let f = fontkit.create(buf);
         assert.equal(f.numGlyphs, 5);
+        assert.equal(f.head.indexToLocFormat, 1);
         assert.equal(f.getGlyph(1).path.toSVG(), font.glyphsForString('h')[0].path.toSVG());
         done();
       }));
